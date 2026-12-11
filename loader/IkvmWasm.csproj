@@ -3,7 +3,7 @@
 		<IkvmWasmEnableAot Condition="'$(IkvmWasmEnableAot)' == ''">false</IkvmWasmEnableAot>
 		<IkvmWasmEnableWasmOpt Condition="'$(IkvmWasmEnableWasmOpt)' == ''">false</IkvmWasmEnableWasmOpt>
 
-		<TargetFramework>net11.0</TargetFramework>
+		<TargetFramework>net10.0</TargetFramework>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
 		<ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
@@ -39,7 +39,7 @@
 
 		<!-- MAXIMUM_MEMORY is 65535 wasm pages -->
 		<EmccExtraLDFlags>-sWASMFS -sMAXIMUM_MEMORY=4294901760 -sSTACK_SIZE=1MB -sDEFAULT_PTHREAD_STACK_SIZE=1MB -sMALLOC=dlmalloc -sOFFSCREENCANVAS_SUPPORT</EmccExtraLDFlags>
-		<EmccExtraLDFlags>$(EmccExtraLDFlags) -sMIN_FIREFOX_VERSION=2147483647 -sMIN_SAFARI_VERSION=2147483647 -sSUPPORT_LONGJMP=wasm</EmccExtraLDFlags>
+		<EmccExtraLDFlags>$(EmccExtraLDFlags) -sMIN_FIREFOX_VERSION=2147483647 -sMIN_SAFARI_VERSION=2147483647 -sSUPPORT_LONGJMP=wasm -sWASM_LEGACY_EXCEPTIONS=1</EmccExtraLDFlags>
 		<EmccExtraLDFlags>$(EmccExtraLDFlags) --js-library $(MSBuildProjectDirectory)/../statics/lib_emscripten_glfw3.js -Wl,--export=__stack_pointer</EmccExtraLDFlags>
 		<!-- the TCP transport behind WasmFS's sockets (emsdk.12): Wisp, on the network pthread -->
 		<EmccExtraLDFlags>$(EmccExtraLDFlags) --pre-js $(MSBuildProjectDirectory)/wasmfs-wisp-transport.js</EmccExtraLDFlags>
