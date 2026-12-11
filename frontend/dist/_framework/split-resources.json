@@ -14,5 +14,9 @@
   "ikvmc_lwjgl3.n7n0vzx30g.wasm": {
     "size": 96837913,
     "parts": 5
+  },
+  "dotnet.native.s3alpgchwj.wasm": {
+    "size": 37928623,
+    "parts": 2
   }
 }
